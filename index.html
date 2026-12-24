@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>等電位いろわけ</title>
+<meta name="claude:search" content="コンデンサー回路の図を写真で取り込み、つながった導線（等電位の部分）を同じ色で自動的に塗り分ける高校物理のWebアプリ。スイッチを登録すると、開閉や切り替えに合わせて色が変わる。「問題を解く」では、塗る、電位を付ける、孤立部分を選ぶ、立式、解くの順にコンデンサーの問題を練習できる。白地に路線図のような色の回路図が表示される。">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@500;700;900&display=swap">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header>
+  <h1>等電位いろわけ</h1>
+  <label class="btn main" for="file">写真を選ぶ</label>
+  <input type="file" id="file" accept="image/*">
+</header>
+
+<nav class="modes" aria-label="モード">
+  <button id="mode-color" aria-pressed="true">色分け</button>
+  <button id="mode-practice" aria-pressed="false">問題を解く</button>
+</nav>
+
+<main>
+  <section class="stage">
+    <canvas id="cv" width="820" height="500" aria-label="色分けした回路図"></canvas>
+    <p id="hint" role="status">読み込み中…</p>
+  </section>
+
+  <section class="side">
+    <div id="cropBar" class="row" hidden>
+      <button id="cropOk" class="btn main">この範囲で色分け</button>
+      <button id="turn" class="btn">90°回す</button>
+    </div>
+
+    <div id="practice" hidden></div>
+
+    <div id="work">
+      <div id="nodes" class="nodes"></div>
+      <div id="switches"></div>
+
+      <h2>修正と登録</h2>
+      <div id="tools" class="tools" role="group" aria-label="道具"></div>
+      <div class="row">
+        <button id="undo" class="btn">1つ戻す</button>
+        <button id="clear" class="btn">修正をすべて消す</button>
+        <button id="plain" class="btn" aria-pressed="false">元の写真</button>
+      </div>
+
+      <details>
+        <summary>うまく色が付かないとき</summary>
+        <label for="ratio">線の拾いやすさ <span>薄い線が抜けるときは右へ、影まで色が付くときは左へ</span></label>
+        <input type="range" id="ratio" min="55" max="93" value="80">
+        <label for="gap">かすれた線をつなぐ <span>上げすぎるとコンデンサーの極板どうしがつながります</span></label>
+        <input type="range" id="gap" min="0" max="4" value="0">
+      </details>
+
+      <details>
+        <summary>色の見方</summary>
+        <ul>
+          <li>同じ色・同じ記号の部分は導線でつながっていて、電位が等しい。</li>
+          <li>コンデンサーと電池の両側は、別の色になる。</li>
+          <li>抵抗は「抵抗」で囲むと両端が別の色になる。十分に時間がたって電流が0になれば、色が違っても両端の電位は等しい。</li>
+          <li>つながずに交差している線は、交点を「切る」で消し、それぞれの線を「つなぐ」で結び直す。</li>
+        </ul>
+      </details>
+
+      <h2>見本の図</h2>
+      <div id="samples" class="row"></div>
+      <p class="note">写真はこの端末の中だけで処理し、どこにも送信しません。</p>
+    </div>
+  </section>
+</main>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>

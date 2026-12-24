@@ -1,0 +1,87 @@
+:root{color-scheme:light dark;--bg:light-dark(#fff,#15171a);--ink:light-dark(#111,#f3f3f1);--soft:light-dark(#f0f0ed,#25282d);--line:light-dark(#c9c9c4,#474b52);--sub:light-dark(#55554f,#b4b7bc);--main:#ffd400;--f:"Zen Kaku Gothic New","Hiragino Sans","Noto Sans JP",sans-serif}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:500 16px/1.6 var(--f)}
+header{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 16px;background:var(--main);color:#111}
+h1{margin:0;font-size:22px;font-weight:900;line-height:1.2}
+h2{margin:22px 0 8px;font-size:16px;font-weight:900}
+main{max-width:1240px;margin:auto;padding:12px 16px 40px}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:6px 16px;border:2px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);font:700 15px/1.3 var(--f);cursor:pointer}
+.btn.main{background:#111;border-color:#111;color:#fff}
+.btn[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.btn:disabled{opacity:.4;cursor:default}
+button:focus-visible,summary:focus-visible,input:focus-visible,#file:focus-visible{outline:3px solid #0a5cff;outline-offset:2px}
+#file{position:absolute;width:1px;height:1px;opacity:0}
+.row{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+
+.stage canvas{display:block;margin:auto;max-width:100%;max-height:62dvh;background:#fff;border:1px solid var(--line);border-radius:6px;touch-action:pan-y;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+.stage canvas.edit{touch-action:none;cursor:crosshair;border-color:var(--ink)}
+#hint{margin:8px 0 0;min-height:3.2em;font-weight:700}
+#hint.warn{color:light-dark(#b3141f,#ff8d8d)}
+
+.nodes{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center}
+.nodes b{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;color:#fff;font-size:15px}
+.sw{display:flex;align-items:center;gap:10px;margin-top:10px}
+.sw>span{flex:none;font-weight:900}
+.seg{display:flex;flex:1;max-width:360px;border:2px solid var(--ink);border-radius:8px;overflow:hidden}
+.seg button{flex:1;min-height:44px;border:0;background:var(--bg);color:var(--ink);font:700 15px/1.2 var(--f);cursor:pointer}
+.seg button+button{border-left:2px solid var(--ink)}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+
+.tools{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.tools button{display:grid;align-content:center;white-space:pre-line;justify-items:center;gap:2px;min-height:64px;padding:8px 2px;border:2px solid transparent;border-radius:8px;background:var(--soft);color:var(--ink);font:700 13px/1.25 var(--f);cursor:pointer}
+.tools button[aria-pressed=true]{background:var(--main);border-color:#111;color:#111}
+.tools svg{width:34px;height:20px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round}
+
+details{margin-top:14px;border-top:1px solid var(--line);padding-top:4px}
+summary{min-height:44px;display:flex;align-items:center;font-weight:700;cursor:pointer}
+summary::before{content:"＋";margin-right:8px}
+details[open] summary::before{content:"−"}
+details label{display:block;margin-top:8px;font-weight:700}
+details label span{display:block;font-size:14px;font-weight:500;color:var(--sub)}
+input[type=range]{width:100%;height:44px;margin:0;accent-color:#0a5cff}
+ul{margin:4px 0;padding-left:1.3em}
+.note{margin:14px 0 0;font-size:14px;color:var(--sub)}
+
+/* モード切り替えと問題練習 */
+.modes{display:flex;background:var(--main);padding:0 16px;gap:4px}
+.modes button{min-height:44px;padding:4px 18px;border:0;border-radius:8px 8px 0 0;background:transparent;color:#111;font:700 16px/1.2 var(--f);cursor:pointer}
+.modes button[aria-pressed=true]{background:var(--bg);color:var(--ink)}
+.solving .stage{position:sticky;top:0;z-index:2;background:var(--bg);padding:8px 0;margin-top:-8px}
+.solving .stage canvas{max-height:36dvh}
+#practice p{margin:8px 0}
+#practice h3{margin:14px 0 4px;font-size:16px;font-weight:900}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.ask{font-size:17px;font-weight:700}
+.steps{display:flex;gap:4px;margin:10px 0;padding:0;list-style:none}
+.steps li{flex:1 1 auto;padding:5px 2px;border-bottom:4px solid var(--line);text-align:center;font-size:14px;color:var(--sub);white-space:nowrap}
+.steps .on{border-color:var(--main);color:var(--ink);font-weight:900}
+.steps .done{border-color:#00883f}
+#judge:empty{display:none}
+#judge{padding:8px 12px;border-radius:8px;font-weight:700}
+#judge.ok{background:light-dark(#dff3e6,#123d25)}
+#judge.ng{background:light-dark(#ffe3e1,#54201f)}
+.brushes{display:flex;gap:10px;margin:10px 0}
+.brushes button{color:#fff;font:700 18px/1 var(--f);width:48px;height:48px;border:4px solid var(--bg);border-radius:50%;cursor:pointer}
+.brushes button[aria-pressed=true]{box-shadow:0 0 0 4px var(--ink)}
+.dot{flex:none;width:30px;height:30px;border-radius:50%}
+.eq{display:flex;flex-wrap:wrap;align-items:center;gap:4px 6px;margin:8px 0;font-size:17px;font-weight:700}
+select,.answer input{height:46px;border:2px solid var(--ink);border-radius:8px;background:var(--bg);color:var(--ink);font:700 17px/1 var(--f);text-align:center}
+select{width:76px;padding:0 6px}
+.answer{display:flex;align-items:center;gap:8px;font-size:20px;font-weight:700;margin:12px 0}
+.answer input{width:64px}
+.formula{font-size:18px;font-weight:700;overflow-wrap:anywhere}
+.prev{display:block;width:100%;max-width:340px;border:1px solid var(--line);border-radius:6px}
+.wide{width:100%;max-width:360px;margin-top:12px}
+.summary{margin-top:16px;padding-top:4px;border-top:2px solid var(--ink)}
+select:focus-visible{outline:3px solid #0a5cff;outline-offset:2px}
+
+@media(min-width:900px){
+  .solving .stage{top:0}.solving .stage canvas{max-height:78dvh}
+  main{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(320px,1fr);gap:28px;padding-top:20px}
+  .stage{position:sticky;top:16px;align-self:start}
+  .stage canvas{max-height:78dvh}
+}
